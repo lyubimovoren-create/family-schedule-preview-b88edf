@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f7f5f1">
+  <link rel="icon" href="data:,">
+  <title>График семьи — отметки выполнения</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="masthead">
+      <div class="brandline">
+        <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Локальное демо · вымышленные события</div>
+        <span class="monogram" aria-hidden="true">Д</span>
+      </div>
+      <h1>График <em>семьи</em></h1>
+      <p class="intro">Четыре расписания в одном дне. В детских событиях можно отметить фактическое выполнение отдельно для каждого участника.</p>
+    </header>
+
+    <section class="calendar" aria-labelledby="day-title">
+      <div class="day-toolbar">
+        <div>
+          <p class="section-kicker">Общий день</p>
+          <h2 id="day-title"></h2>
+        </div>
+        <div class="date-controls" aria-label="Выбор дня">
+          <button id="previous-day" class="date-button" type="button" aria-label="Предыдущий день">‹</button>
+          <button id="demo-day" class="today-button" type="button">28 ноя</button>
+          <button id="next-day" class="date-button" type="button" aria-label="Следующий день">›</button>
+        </div>
+      </div>
+
+      <div class="role-switch" role="group" aria-label="Демонстрационная роль">
+        <button class="role-button" type="button" data-role="family">Семья</button>
+        <button class="role-button" type="button" data-role="coordinator">Константин</button>
+        <button class="role-button" type="button" data-role="helper">Помощница по дому</button>
+      </div>
+      <div id="view-tabs" class="view-tabs" role="tablist" aria-label="Расписание выбранной роли"></div>
+
+      <div class="schedule-heading">
+        <div>
+          <p id="schedule-kicker" class="section-kicker">Расписание</p>
+          <h3 id="schedule-title"></h3>
+        </div>
+        <span id="event-count" class="event-count"></span>
+      </div>
+      <p id="assistant-notice" class="assistant-notice" hidden>Здесь показаны только назначенные помощнице вымышленные поручения. Переключение вида не является авторизацией.</p>
+      <p id="coordinator-notice" class="assistant-notice" hidden>Константин ведёт графики Павла и Катерины. У общего дела он может изменить только взрослую часть: детское событие останется на прежнем времени. Детские подробности и отметки здесь не видны. Это демонстрация роли, не авторизация.</p>
+      <div id="action-bar" class="action-bar">
+        <button id="add-event" class="primary-button" type="button">Добавить событие</button>
+        <button id="undo-action" class="quiet-button" type="button" disabled>Отменить последнее действие</button>
+      </div>
+      <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+      <form id="event-form" class="event-form" hidden novalidate>
+        <h4 id="form-title">Новое событие</h4>
+        <p class="form-hint">Это демо: вводите только вымышленные события, без семейных данных и адресов.</p>
+        <p id="mixed-edit-notice" class="form-hint" hidden>Изменение отделит взрослую часть общего дела. Детское событие и его время сохранятся.</p>
+        <label>Название <input id="input-title" name="title" maxlength="60" autocomplete="off" required></label>
+        <label><span id="person-label">Участник</span>
+          <select id="input-person" name="person">
+            <option value="1">Участник 1</option>
+            <option value="2">Участник 2</option>
+            <option value="3">Участник 3</option>
+            <option value="4">Участник 4</option>
+          </select>
+        </label>
+        <div class="time-fields">
+          <label>Начало <input id="input-start" name="start" type="time" required></label>
+          <label>Конец <input id="input-end" name="end" type="time" required></label>
+        </div>
+        <label id="completion-field" class="completion-field" hidden><input id="input-completion" type="checkbox"> Нужна отметка выполнения</label>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button class="primary-button" type="submit">Сохранить</button>
+          <button id="close-form" class="quiet-button" type="button">Закрыть без изменений</button>
+        </div>
+      </form>
+      <div id="schedule" role="tabpanel" aria-live="polite" aria-label="События выбранного дня"></div>
+    </section>
+
+    <footer class="demo-note">Данные на экране вымышлены. Выбор имени отметившего в демо не подтверждает личность. Демо не связано с календарями участников и не синхронизирует изменения. После обновления страницы изменения исчезнут.</footer>
+  </main>
+</body>
+</html>
